@@ -48,6 +48,13 @@ Frontend (in a second terminal):
 
 Then open http://localhost:3000 and paste a public GitHub repo URL.
 
+## Run the tests
+
+    pip install -r requirements.txt
+    pytest test_main.py -v
+
+The tests replace the GitHub clone, the Groq API and the embedding model with fakes, so they run offline and use no API quota. They cover the file-filtering helpers, `/analyze` (including a bad clone and an LLM failure) and `/ask`.
+
 ## Limitations
 
 - Files are split into 1000-character chunks, and only the first ~20,000 characters of each file are indexed

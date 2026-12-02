@@ -31,6 +31,7 @@ httpx==0.28.1
 huggingface_hub==1.18.0
 idna==3.18
 importlib_resources==7.1.0
+iniconfig==2.3.1
 Jinja2==3.1.6
 jiter==0.15.0
 joblib==1.5.3
@@ -58,6 +59,7 @@ opentelemetry-semantic-conventions==0.63b1
 orjson==3.11.9
 overrides==7.7.0
 packaging==26.2
+pluggy==1.7.0
 propcache==0.5.2
 protobuf==6.33.6
 pybase64==1.4.3
@@ -67,6 +69,7 @@ pydantic_core==2.46.4
 Pygments==2.20.0
 PyPika==0.51.1
 pyproject_hooks==1.2.0
+pytest==9.2.0
 python-dateutil==2.9.0.post0
 python-dotenv==1.2.2
 PyYAML==6.0.3
