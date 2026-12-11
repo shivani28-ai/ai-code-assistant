@@ -237,3 +237,17 @@ def test_ask_unknown_repo_returns_500(fake_ai):
 def test_ask_requires_both_fields():
     assert api.post("/ask", json={"question": "hi"}).status_code == 422
     assert api.post("/ask", json={"repo_id": "abc"}).status_code == 422
+
+
+def test_analyze_notes_when_output_is_cut_off(monkeypatch, fake_ai):
+    fake_repo(monkeypatch, {"main.py": "x = 1"})
+
+    def cut_off(**kwargs):
+        message = types.SimpleNamespace(content="partial text")
+        choice = types.SimpleNamespace(message=message, finish_reason="length")
+        return types.SimpleNamespace(choices=[choice])
+
+    fake_ai.chat.completions.create = cut_off
+    res = api.post("/analyze", json={"github_url": "https://github.com/someone/cut-repo"})
+    assert res.status_code == 200
+    assert "cut off" in res.json()["ai_analysis"]

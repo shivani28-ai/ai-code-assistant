@@ -112,7 +112,7 @@ def analyze_repo(request: RepoRequest):
             messages=[
                 {
                     "role": "system",
-                    "content": "You are an expert software engineer. Analyze the given codebase using ONLY the provided files. Never invent libraries, files or features that are not shown; if something is not visible, say it is not shown. Provide: 1) Project summary 2) Tech stack 3) Main components 4) How it works"
+                    "content": "You are an expert software engineer. Analyze the given codebase using ONLY the provided files. Never invent libraries, files or features that are not shown; if something is not visible, say it is not shown. Provide: 1) Project summary 2) Tech stack 3) Main components 4) How it works. Keep the whole answer under 700 words and finish every section."
                 },
                 {
                     "role": "user",
@@ -122,6 +122,8 @@ def analyze_repo(request: RepoRequest):
         )
 
         ai_analysis = response.choices[0].message.content
+        if getattr(response.choices[0], "finish_reason", None) == "length":
+            ai_analysis += "\n\n[The analysis was cut off because the model reached its output limit.]"
 
         return {
             "repo": request.github_url,
