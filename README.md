@@ -60,6 +60,7 @@ The tests replace the GitHub clone, the Groq API and the embedding model with fa
 - Files are split into 1000-character chunks, and only the first ~20,000 characters of each file are indexed
 - The vector store is in memory and resets when the server restarts
 - Works with public repositories only
+- The summary sees the full README but only the start of other files, so file-level details can be guessed; use Ask My Codebase for specifics
 
 ## Author
 
